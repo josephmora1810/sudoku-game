@@ -1,0 +1,254 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/fondo"
+    android:gravity="center_horizontal"
+    android:orientation="vertical"
+    android:padding="8dp"
+    tools:context=".HardActivity">
+
+    <!-- Cabecera: Score y Time -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:orientation="horizontal">
+        <TextView android:id="@+id/textViewGoodLuck" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="Good Luck" android:textColor="@color/white" android:textSize="18sp" />
+        <TextView android:id="@+id/textViewTimer" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="end" android:text="Time: 00:00" android:textColor="@color/white" android:textSize="18sp" />
+    </LinearLayout>
+
+    <!-- Contenedor Principal del Sudoku (Fondo Negro para las franjas) -->
+    <androidx.gridlayout.widget.GridLayout
+        android:id="@+id/gridLayoutSudoku"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:background="@android:color/black"
+        app:columnCount="3"
+        app:rowCount="3">
+
+        <!-- BLOQUE 1 (Top-Left) -->
+        <androidx.gridlayout.widget.GridLayout android:layout_margin="1.5dp" android:background="@android:color/darker_gray" app:columnCount="3" app:rowCount="3">
+            <TextView android:id="@+id/cell00" style="@style/SudokuCellHard" />
+            <TextView android:id="@+id/cell01" style="@style/SudokuCellHard" />
+            <TextView android:id="@+id/cell02" style="@style/SudokuCellHard" />
+            <TextView android:id="@+id/cell10" style="@style/SudokuCellHard" />
+            <TextView android:id="@+id/cell11" style="@style/SudokuCellHard" />
+            <TextView android:id="@+id/cell12" style="@style/SudokuCellHard" />
+            <TextView android:id="@+id/cell20" style="@style/SudokuCellHard" />
+            <TextView android:id="@+id/cell21" style="@style/SudokuCellHard" />
+            <TextView android:id="@+id/cell22" style="@style/SudokuCellHard" />
+        </androidx.gridlayout.widget.GridLayout>
+
+        <!-- BLOQUE 2 (Top-Center) -->
+        <androidx.gridlayout.widget.GridLayout android:layout_margin="1.5dp" android:background="@android:color/darker_gray" app:columnCount="3" app:rowCount="3">
+            <TextView android:id="@+id/cell03" style="@style/SudokuCellHard" />
+            <TextView android:id="@+id/cell04" style="@style/SudokuCellHard" />
+            <TextView android:id="@+id/cell05" style="@style/SudokuCellHard" />
+            <TextView android:id="@+id/cell13" style="@style/SudokuCellHard" />
+            <TextView android:id="@+id/cell14" style="@style/SudokuCellHard" />
+            <TextView android:id="@+id/cell15" style="@style/SudokuCellHard" />
+            <TextView android:id="@+id/cell23" style="@style/SudokuCellHard" />
+            <TextView android:id="@+id/cell24" style="@style/SudokuCellHard" />
+            <TextView android:id="@+id/cell25" style="@style/SudokuCellHard" />
+        </androidx.gridlayout.widget.GridLayout>
+
+        <!-- BLOQUE 3 (Top-Right) -->
+        <androidx.gridlayout.widget.GridLayout android:layout_margin="1.5dp" android:background="@android:color/darker_gray" app:columnCount="3" app:rowCount="3">
+            <TextView android:id="@+id/cell06" style="@style/SudokuCellHard" />
+            <TextView android:id="@+id/cell07" style="@style/SudokuCellHard" />
+            <TextView android:id="@+id/cell08" style="@style/SudokuCellHard" />
+            <TextView android:id="@+id/cell16" style="@style/SudokuCellHard" />
+            <TextView android:id="@+id/cell17" style="@style/SudokuCellHard" />
+            <TextView android:id="@+id/cell18" style="@style/SudokuCellHard" />
+            <TextView android:id="@+id/cell26" style="@style/SudokuCellHard" />
+            <TextView android:id="@+id/cell27" style="@style/SudokuCellHard" />
+            <TextView android:id="@+id/cell28" style="@style/SudokuCellHard" />
+        </androidx.gridlayout.widget.GridLayout>
+
+        <!-- BLOQUE 4 (Mid-Left) -->
+        <androidx.gridlayout.widget.GridLayout android:layout_margin="1.5dp" android:background="@android:color/darker_gray" app:columnCount="3" app:rowCount="3">
+            <TextView android:id="@+id/cell30" style="@style/SudokuCellHard" />
+            <TextView android:id="@+id/cell31" style="@style/SudokuCellHard" />
+            <TextView android:id="@+id/cell32" style="@style/SudokuCellHard" />
+            <TextView android:id="@+id/cell40" style="@style/SudokuCellHard" />
+            <TextView android:id="@+id/cell41" style="@style/SudokuCellHard" />
+            <TextView android:id="@+id/cell42" style="@style/SudokuCellHard" />
+            <TextView android:id="@+id/cell50" style="@style/SudokuCellHard" />
+            <TextView android:id="@+id/cell51" style="@style/SudokuCellHard" />
+            <TextView android:id="@+id/cell52" style="@style/SudokuCellHard" />
+        </androidx.gridlayout.widget.GridLayout>
+
+        <!-- BLOQUE 5 (Mid-Center) -->
+        <androidx.gridlayout.widget.GridLayout android:layout_margin="1.5dp" android:background="@android:color/darker_gray" app:columnCount="3" app:rowCount="3">
+            <TextView android:id="@+id/cell33" style="@style/SudokuCellHard" />
+            <TextView android:id="@+id/cell34" style="@style/SudokuCellHard" />
+            <TextView android:id="@+id/cell35" style="@style/SudokuCellHard" />
+            <TextView android:id="@+id/cell43" style="@style/SudokuCellHard" />
+            <TextView android:id="@+id/cell44" style="@style/SudokuCellHard" />
+            <TextView android:id="@+id/cell45" style="@style/SudokuCellHard" />
+            <TextView android:id="@+id/cell53" style="@style/SudokuCellHard" />
+            <TextView android:id="@+id/cell54" style="@style/SudokuCellHard" />
+            <TextView android:id="@+id/cell55" style="@style/SudokuCellHard" />
+        </androidx.gridlayout.widget.GridLayout>
+
+        <!-- BLOQUE 6 (Mid-Right) -->
+        <androidx.gridlayout.widget.GridLayout android:layout_margin="1.5dp" android:background="@android:color/darker_gray" app:columnCount="3" app:rowCount="3">
+            <TextView android:id="@+id/cell36" style="@style/SudokuCellHard" />
+            <TextView android:id="@+id/cell37" style="@style/SudokuCellHard" />
+            <TextView android:id="@+id/cell38" style="@style/SudokuCellHard" />
+            <TextView android:id="@+id/cell46" style="@style/SudokuCellHard" />
+            <TextView android:id="@+id/cell47" style="@style/SudokuCellHard" />
+            <TextView android:id="@+id/cell48" style="@style/SudokuCellHard" />
+            <TextView android:id="@+id/cell56" style="@style/SudokuCellHard" />
+            <TextView android:id="@+id/cell57" style="@style/SudokuCellHard" />
+            <TextView android:id="@+id/cell58" style="@style/SudokuCellHard" />
+        </androidx.gridlayout.widget.GridLayout>
+
+        <!-- BLOQUE 7 (Bottom-Left) -->
+        <androidx.gridlayout.widget.GridLayout android:layout_margin="1.5dp" android:background="@android:color/darker_gray" app:columnCount="3" app:rowCount="3">
+            <TextView android:id="@+id/cell60" style="@style/SudokuCellHard" />
+            <TextView android:id="@+id/cell61" style="@style/SudokuCellHard" />
+            <TextView android:id="@+id/cell62" style="@style/SudokuCellHard" />
+            <TextView android:id="@+id/cell70" style="@style/SudokuCellHard" />
+            <TextView android:id="@+id/cell71" style="@style/SudokuCellHard" />
+            <TextView android:id="@+id/cell72" style="@style/SudokuCellHard" />
+            <TextView android:id="@+id/cell80" style="@style/SudokuCellHard" />
+            <TextView android:id="@+id/cell81" style="@style/SudokuCellHard" />
+            <TextView android:id="@+id/cell82" style="@style/SudokuCellHard" />
+        </androidx.gridlayout.widget.GridLayout>
+
+        <!-- BLOQUE 8 (Bottom-Center) -->
+        <androidx.gridlayout.widget.GridLayout android:layout_margin="1.5dp" android:background="@android:color/darker_gray" app:columnCount="3" app:rowCount="3">
+            <TextView android:id="@+id/cell63" style="@style/SudokuCellHard" />
+            <TextView android:id="@+id/cell64" style="@style/SudokuCellHard" />
+            <TextView android:id="@+id/cell65" style="@style/SudokuCellHard" />
+            <TextView android:id="@+id/cell73" style="@style/SudokuCellHard" />
+            <TextView android:id="@+id/cell74" style="@style/SudokuCellHard" />
+            <TextView android:id="@+id/cell75" style="@style/SudokuCellHard" />
+            <TextView android:id="@+id/cell83" style="@style/SudokuCellHard" />
+            <TextView android:id="@+id/cell84" style="@style/SudokuCellHard" />
+            <TextView android:id="@+id/cell85" style="@style/SudokuCellHard" />
+        </androidx.gridlayout.widget.GridLayout>
+
+        <!-- BLOQUE 9 (Bottom-Right) -->
+        <androidx.gridlayout.widget.GridLayout android:layout_margin="1.5dp" android:background="@android:color/darker_gray" app:columnCount="3" app:rowCount="3">
+            <TextView android:id="@+id/cell66" style="@style/SudokuCellHard" />
+            <TextView android:id="@+id/cell67" style="@style/SudokuCellHard" />
+            <TextView android:id="@+id/cell68" style="@style/SudokuCellHard" />
+            <TextView android:id="@+id/cell76" style="@style/SudokuCellHard" />
+            <TextView android:id="@+id/cell77" style="@style/SudokuCellHard" />
+            <TextView android:id="@+id/cell78" style="@style/SudokuCellHard" />
+            <TextView android:id="@+id/cell86" style="@style/SudokuCellHard" />
+            <TextView android:id="@+id/cell87" style="@style/SudokuCellHard" />
+            <TextView android:id="@+id/cell88" style="@style/SudokuCellHard" />
+        </androidx.gridlayout.widget.GridLayout>
+
+    </androidx.gridlayout.widget.GridLayout>
+
+    <!-- Botones numéricos y de acción (igual que antes) -->
+    <com.google.android.material.button.MaterialButtonToggleGroup
+        android:id="@+id/toggleGroup"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:backgroundTint="@color/design_default_color_primary"
+        app:singleSelection="true">
+
+        <Button
+            android:id="@+id/btn1"
+            style="@style/Widget.Material3.Button.OutlinedButton"
+            android:layout_width="40dp"
+            android:layout_height="48dp"
+            android:backgroundTint="@color/design_default_color_primary"
+            android:padding="0dp"
+            android:text="1" />
+
+        <Button
+            android:id="@+id/btn2"
+            style="@style/Widget.Material3.Button.OutlinedButton"
+            android:layout_width="40dp"
+            android:layout_height="48dp"
+            android:backgroundTint="@color/design_default_color_primary"
+            android:padding="0dp"
+            android:text="2" />
+
+        <Button
+            android:id="@+id/btn3"
+            style="@style/Widget.Material3.Button.OutlinedButton"
+            android:layout_width="40dp"
+            android:layout_height="48dp"
+            android:backgroundTint="@color/design_default_color_primary"
+            android:padding="0dp"
+            android:text="3" />
+
+        <Button
+            android:id="@+id/btn4"
+            style="@style/Widget.Material3.Button.OutlinedButton"
+            android:layout_width="40dp"
+            android:layout_height="48dp"
+            android:backgroundTint="@color/design_default_color_primary"
+            android:padding="0dp"
+            android:text="4" />
+
+        <Button
+            android:id="@+id/btn5"
+            style="@style/Widget.Material3.Button.OutlinedButton"
+            android:layout_width="40dp"
+            android:layout_height="48dp"
+            android:backgroundTint="@color/design_default_color_primary"
+            android:padding="0dp"
+            android:text="5" />
+
+        <Button
+            android:id="@+id/btn6"
+            style="@style/Widget.Material3.Button.OutlinedButton"
+            android:layout_width="40dp"
+            android:layout_height="48dp"
+            android:backgroundTint="@color/design_default_color_primary"
+            android:padding="0dp"
+            android:text="6" />
+
+        <Button
+            android:id="@+id/btn7"
+            style="@style/Widget.Material3.Button.OutlinedButton"
+            android:layout_width="40dp"
+            android:layout_height="48dp"
+            android:backgroundTint="@color/design_default_color_primary"
+            android:padding="0dp"
+            android:text="7" />
+
+        <Button
+            android:id="@+id/btn8"
+            style="@style/Widget.Material3.Button.OutlinedButton"
+            android:layout_width="40dp"
+            android:layout_height="48dp"
+            android:backgroundTint="@color/design_default_color_primary"
+            android:padding="0dp"
+            android:text="8" />
+
+        <Button
+            android:id="@+id/btn9"
+            style="@style/Widget.Material3.Button.OutlinedButton"
+            android:layout_width="40dp"
+            android:layout_height="48dp"
+            android:backgroundTint="@color/design_default_color_primary"
+            android:padding="0dp"
+            android:text="9" />
+    </com.google.android.material.button.MaterialButtonToggleGroup>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:gravity="center"
+        android:orientation="horizontal">
+        <Button android:id="@+id/btnSurrender" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginEnd="16dp" android:backgroundTint="@android:color/holo_red_dark" android:text="Rendirse" />
+        <Button android:id="@+id/btnVerify" android:layout_width="wrap_content" android:layout_height="wrap_content" android:backgroundTint="@android:color/holo_green_dark" android:text="Verificar" />
+    </LinearLayout>
+
+</LinearLayout>
