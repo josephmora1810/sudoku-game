@@ -1,16 +1,44 @@
 *.iml
 .gradle
 /local.properties
-/.idea/*
-/.idea/caches
-/.idea/libraries
-/.idea/modules.xml
-/.idea/workspace.xml
-/.idea/navEditor.xml
-/.idea/assetWizardSettings.xml
+/.idea/
 .DS_Store
 /build
 /captures
 .externalNativeBuild
 .cxx
+
+# Gradle files
+.gradle/
+build/
+
+# Android Studio
+*.iml
+.idea/
 local.properties
+
+# Log files
+*.log
+
+# Built variants
+*.apk
+*.aar
+*.ap_
+*.der
+
+# Unit test reports
+/tests/
+
+# Android Studio auto-generated
+capture/
+.externalNativeBuild/
+.cxx/
+.navigation/
+
+# Kotlin
+.kotlin/
+kotlin-daemon-embeddable-*.jar
+
+# OS specific
+.DS_Store
+Thumbs.db
