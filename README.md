@@ -40,4 +40,4 @@ Un juego de Sudoku moderno y funcional desarrollado en Kotlin para Android. Ofre
 4. Ejecuta la aplicación en un emulador o dispositivo físico (API 31 o superior)
 
 ---
-Desarrollado con ❤️ por **Joseph Mora/josephmora1810]**
+Desarrollado con ❤️ por *[*Joseph Mora/josephmora1810]**
