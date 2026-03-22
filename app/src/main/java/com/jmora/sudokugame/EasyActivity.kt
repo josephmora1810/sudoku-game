@@ -4,7 +4,7 @@ import android.graphics.Color
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
-import android.util.Log
+import android.widget.TextView
 import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
@@ -21,7 +21,7 @@ class EasyActivity : AppCompatActivity() {
     private val handler = Handler(Looper.getMainLooper())
     var number : Int = 0
     private var solution = Array(4) { IntArray(4) }
-
+    private lateinit var cells : Array<Array<TextView>>
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -29,33 +29,22 @@ class EasyActivity : AppCompatActivity() {
         binding = ActivityEasyBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
+        cells = arrayOf(
+            arrayOf(binding.cell00, binding.cell01, binding.cell02, binding.cell03),
+            arrayOf(binding.cell10, binding.cell11, binding.cell12, binding.cell13),
+            arrayOf(binding.cell20, binding.cell21, binding.cell22, binding.cell23),
+            arrayOf(binding.cell30, binding.cell31, binding.cell32, binding.cell33)
+        )
+
         binding.btn1.setOnClickListener { selectNumber(1) }
         binding.btn2.setOnClickListener { selectNumber(2) }
         binding.btn3.setOnClickListener { selectNumber(3) }
         binding.btn4.setOnClickListener { selectNumber(4) }
 
-        val allCells = arrayOf(
-            binding.cell00, binding.cell01, binding.cell02, binding.cell03,
-            binding.cell10, binding.cell11, binding.cell12, binding.cell13,
-            binding.cell20, binding.cell21, binding.cell22, binding.cell23,
-            binding.cell30, binding.cell31, binding.cell32, binding.cell33
-        )
-
-        for (cell in allCells){
-            cell.setOnClickListener {
-                if (number != 0){
-                    cell.text = number.toString()
-                    cell.setTextColor(Color.BLUE)
-                } else{
-                    showToast()
-                }
-            }
-        }
-
         resetGame()
 
         binding.btnSurrender.setOnClickListener { finish() }
-        binding.btnVerify.setOnClickListener { TODO() }
+        binding.btnVerify.setOnClickListener { verifyGame() }
 
 
         ViewCompat.setOnApplyWindowInsetsListener(binding.main) { v, insets ->
@@ -65,18 +54,135 @@ class EasyActivity : AppCompatActivity() {
         }
     }
 
+    private fun verifyGame() {
+        var hasError = false
+        var isFull = true
+
+        // 1. Resetear colores y fondos
+        for (i in 0..3) {
+            for (j in 0..3) {
+                if (cells[i][j].isEnabled) {
+                    cells[i][j].setTextColor(Color.BLUE)
+                    cells[i][j].setBackgroundColor(Color.WHITE)
+                }else{
+                    cells[i][j].setTextColor(Color.BLACK)
+                    cells[i][j].setBackgroundColor(Color.LTGRAY)
+                }
+                if (cells[i][j].text.isEmpty()) isFull = false
+            }
+        }
+
+        // 2. Buscamos conflictos
+        val conflictCells = mutableSetOf<TextView>()
+
+        for (i in 0..3) {
+            for (j in 0..3) {
+                val val1 = cells[i][j].text.toString()
+                if (val1.isEmpty()) continue
+
+                // Check por fila y columna
+                for (k in 0..3) {
+                    // Check fila (diferente columna k)
+                    if (k != j && val1 == cells[i][k].text.toString()) {
+                        conflictCells.add(cells[i][j])
+                        conflictCells.add(cells[i][k])
+                        hasError = true
+                    }
+                    // Check columna (diferente fila k)
+                    if (k != i && val1 == cells[k][j].text.toString()) {
+                        conflictCells.add(cells[i][j])
+                        conflictCells.add(cells[k][j])
+                        hasError = true
+                    }
+                }
+
+                // Check por cada cuadrante 2x2
+                val startRow = (i / 2) * 2
+                val startCol = (j / 2) * 2
+
+                for (r in startRow until startRow + 2) {
+                    for (c in startCol until startCol + 2) {
+                        if ((i != r || j != c) && val1 == cells[r][c].text.toString()) {
+                            conflictCells.add(cells[i][j])
+                            conflictCells.add(cells[r][c])
+                            hasError = true
+                        }
+                    }
+                }
+            }
+        }
+
+        // 3. Pintar de rojo los conflictos
+        for (cell in conflictCells) {
+            cell.setBackgroundColor(Color.RED)
+        }
+
+        // 4. Verificamos resultado final
+        if (hasError) {
+            showToast("Hay números repetidos")
+        } else if (isFull) {
+            // Si el tablero está lleno y no hay conflictos (hasError == false), 
+            // el Sudoku es válido, aunque sea una solución distinta a la inicial.
+            running = false
+            showToast("¡Felicidades! Sudoku completado")
+            saveFinalScore(seconds)
+            finish()
+        } else {
+            showToast("Vas por buen camino")
+        }
+    }
+
+    private fun saveFinalScore(timeInSeconds: Int) {
+        val sharedPreferences = getSharedPreferences("sharedPrefs", MODE_PRIVATE)
+
+        // 1. Guardar mejor tiempo absoluto para el menú principal
+        val currentBest = sharedPreferences.getInt("score_easy", Int.MAX_VALUE)
+        if (timeInSeconds < currentBest) {
+            sharedPreferences.edit().putInt("score_easy", timeInSeconds).apply()
+        }
+
+        // 2. Gestionar el Top 5
+        val scoresString = sharedPreferences.getString("top_scores_easy", "") ?: ""
+        val scoresList = if (scoresString.isEmpty()) {
+            mutableListOf<Int>()
+        } else {
+            scoresString.split(",")
+                .filter { it.isNotEmpty() }
+                .map { it.toInt() }
+                .toMutableList()
+        }
+
+        scoresList.add(timeInSeconds)
+        val top5 = scoresList.sorted().take(5)
+        
+        val newScoresString = top5.joinToString(",")
+        sharedPreferences.edit().putString("top_scores_easy", newScoresString).apply()
+    }
+
+    private fun isBoardFull(): Boolean {
+        for (row in cells) {
+            for (cell in row) {
+                if (cell.text.isEmpty()) return false
+            }
+        }
+        return true
+    }
+
     private fun startTimer() {
         handler.post(object : Runnable{
             override fun run() {
                 if (running){
                     val minutes = seconds / 60
                     val secs = seconds % 60
-                    binding.textViewTimer.text = String.format(Locale.getDefault(), "%02d:%02d", minutes, secs)
+                    binding.textViewTimer.text = String.format(
+                        Locale.getDefault(),
+                        "Time: %02d:%02d",
+                        minutes, secs
+                    )
                     seconds++
+                    handler.postDelayed(this, 1000)
                 }
-                handler.postDelayed(this, 1000)
             }
-
         })
     }
 
@@ -93,19 +199,11 @@ class EasyActivity : AppCompatActivity() {
         }
     }
 
-    private fun showToast() {
-        Toast.makeText(this, "Numero Invalido, seleccione un numero", Toast.LENGTH_SHORT).show()
+    private fun showToast(text : String) {
+        Toast.makeText(this, text, Toast.LENGTH_SHORT).show()
     }
 
     private fun putRandomNumbers() {
-        val cells = arrayOf(
-            arrayOf(binding.cell00, binding.cell01, binding.cell02, binding.cell03),
-            arrayOf(binding.cell10, binding.cell11, binding.cell12, binding.cell13),
-            arrayOf(binding.cell20, binding.cell21, binding.cell22, binding.cell23),
-            arrayOf(binding.cell30, binding.cell31, binding.cell32, binding.cell33)
-        )
-
-        // Tablero base válido (solución completa)
         val base = arrayOf(
             intArrayOf(1, 2, 3, 4),
             intArrayOf(3, 4, 1, 2),
@@ -113,88 +211,55 @@ class EasyActivity : AppCompatActivity() {
             intArrayOf(4, 3, 2, 1)
         )
 
-        // Crear una permutación aleatoria de números 1-4
-        val permutation = (1..4).shuffled() // Ej: [3, 4, 1, 2]
-
-        // Mapeo: posición 0->permutation[0], posición 1->permutation[1], etc.
-        // Pero necesitamos mapear los VALORES, no las posiciones
-
-        // Inicializar solution como copia de base
+        val permutation = (1..4).shuffled()
         solution = Array(4) { IntArray(4) }
 
-        // Aplicar la permutación a CADA VALOR del tablero base
         for (i in 0..3) {
             for (j in 0..3) {
                 val originalValue = base[i][j]
-                // Mapeamos: 1->permutation[0], 2->permutation[1], 3->permutation[2], 4->permutation[3]
                 solution[i][j] = permutation[originalValue - 1]
             }
         }
 
-        // Ahora solution tiene la solución permutada correctamente
-        // Por ejemplo, si permutation = [3,4,1,2]:
-        // El 1 original se convierte en 3
-        // El 2 original se convierte en 4
-        // El 3 original se convierte en 1
-        // El 4 original se convierte en 2
-
-        // Para VERIFICAR que la solución es válida, imprimimos en log
-        Log.d("Sudoku", "Solución generada:")
-        for (i in 0..3) {
-            Log.d("Sudoku", "${solution[i].joinToString()}")
-        }
-
-        // Seleccionar posiciones para las pistas
         val cluePositions = mutableSetOf<Pair<Int, Int>>()
-
-        // Definir los 4 cuadrantes 2x2
         val quadrants = listOf(
-            listOf(0 to 0, 0 to 1, 1 to 0, 1 to 1), // Cuadrante superior izquierdo
-            listOf(0 to 2, 0 to 3, 1 to 2, 1 to 3), // Cuadrante superior derecho
-            listOf(2 to 0, 2 to 1, 3 to 0, 3 to 1), // Cuadrante inferior izquierdo
-            listOf(2 to 2, 2 to 3, 3 to 2, 3 to 3)  // Cuadrante inferior derecho
+            listOf(0 to 0, 0 to 1, 1 to 0, 1 to 1),
+            listOf(0 to 2, 0 to 3, 1 to 2, 1 to 3),
+            listOf(2 to 0, 2 to 1, 3 to 0, 3 to 1),
+            listOf(2 to 2, 2 to 3, 3 to 2, 3 to 3)
         )
 
-        // Elegir 2-3 pistas por cuadrante
         for (quadrant in quadrants) {
-            val numClues = (2..3).random() // 2 o 3 pistas por cuadrante para 4x4
+            val numClues = (2..3).random()
             val shuffledQuadrant = quadrant.shuffled()
             repeat(numClues) {
-                if (it < shuffledQuadrant.size) {
-                    cluePositions.add(shuffledQuadrant[it])
-                }
+                if (it < shuffledQuadrant.size) cluePositions.add(shuffledQuadrant[it])
             }
         }
 
-        // Limitar a un total de 8-10 pistas (apropiado para 4x4)
-        // Si hay demasiadas, reducimos aleatoriamente
         while (cluePositions.size > 10) {
             cluePositions.remove(cluePositions.random())
         }
 
-        Log.d("Sudoku", "Pistas en posiciones: $cluePositions")
-
-        // Aplicar al UI
         for (i in 0..3) {
             for (j in 0..3) {
                 val cell = cells[i][j]
                 if (Pair(i, j) in cluePositions) {
-                    // Mostrar el número de la solución
                     cell.text = solution[i][j].toString()
                     cell.setTextColor(Color.BLACK)
                     cell.setBackgroundColor(Color.LTGRAY)
-                    cell.isEnabled = false // Bloquear la celda (mejor que setOnClickListener(null))
+                    cell.isEnabled = false
                     cell.setOnClickListener(null)
                 } else {
                     cell.text = ""
                     cell.isEnabled = true
-                    // Restaurar el click listener original
                     cell.setOnClickListener {
                         if (number != 0) {
                             cell.text = number.toString()
                             cell.setTextColor(Color.BLUE)
+                            if (isBoardFull()) verifyGame()
                         } else {
-                            showToast()
+                            showToast("Número inválido, seleccione un número")
                         }
                     }
                 }

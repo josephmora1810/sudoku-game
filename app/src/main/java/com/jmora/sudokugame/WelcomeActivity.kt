@@ -10,10 +10,12 @@ import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import java.util.Locale
 
 class WelcomeActivity : AppCompatActivity() {
 
     lateinit var textScoreEasy : TextView
+    lateinit var textScoreHard : TextView
     lateinit var buttonEasy: ImageView
     lateinit var buttonHard: ImageView
     lateinit var buttonExit: Button
@@ -26,10 +28,10 @@ class WelcomeActivity : AppCompatActivity() {
         setContentView(R.layout.activity_welcome)
 
         textScoreEasy = findViewById(R.id.textScoreEasy)
+        textScoreHard = findViewById(R.id.textScoreHard)
         buttonEasy = findViewById(R.id.buttonEasy)
         buttonHard = findViewById(R.id.buttonHard)
         buttonExit = findViewById(R.id.buttonExit)
-        // Buscamos el ID que añadiremos al layout a continuación
 
         buttonExit.setOnClickListener {
             finish()
@@ -42,6 +44,19 @@ class WelcomeActivity : AppCompatActivity() {
 
         buttonHard.setOnClickListener {
             val intent = Intent(this, HardActivity::class.java)
+            startActivity(intent)
+        }
+
+        // Al hacer clic en los récords, vamos a la pantalla de mejores tiempos
+        textScoreEasy.setOnClickListener {
+            val intent = Intent(this, ResultActivity::class.java)
+            intent.putExtra("DIFFICULTY", "easy")
+            startActivity(intent)
+        }
+        
+        textScoreHard.setOnClickListener {
+            val intent = Intent(this, ResultActivity::class.java)
+            intent.putExtra("DIFFICULTY", "hard")
             startActivity(intent)
         }
 
@@ -60,9 +75,25 @@ class WelcomeActivity : AppCompatActivity() {
 
     fun loadSavedScore(){
         sharedPreferences = getSharedPreferences("sharedPrefs", MODE_PRIVATE)
-        val savedScore = sharedPreferences.getInt("score", 0)
-        val minutes = savedScore / 60
-        val seconds = savedScore % 60
-        textScoreEasy.text = "Best Time: ${String.format("%02d:%02d", minutes, seconds)}"
+        
+        // Cargar mejor tiempo Fácil
+        val savedScoreEasy = sharedPreferences.getInt("score_easy", 0)
+        if (savedScoreEasy > 0) {
+            val minutes = savedScoreEasy / 60
+            val seconds = savedScoreEasy % 60
+            textScoreEasy.text = "Easy Best: ${String.format(Locale.getDefault(), "%02d:%02d", minutes, seconds)}"
+        } else {
+            textScoreEasy.text = "Easy Best: --:--"
+        }
+
+        // Cargar mejor tiempo Difícil
+        val savedScoreHard = sharedPreferences.getInt("score_hard", 0)
+        if (savedScoreHard > 0) {
+            val minutes = savedScoreHard / 60
+            val seconds = savedScoreHard % 60
+            textScoreHard.text = "Hard Best: ${String.format(Locale.getDefault(), "%02d:%02d", minutes, seconds)}"
+        } else {
+            textScoreHard.text = "Hard Best: --:--"
+        }
     }
 }
